@@ -155,7 +155,9 @@ namespace ContainerTooltips
 
             if (summary.Mass > 0f)
             {
-                amount = GameUtil.GetFormattedMass(summary.Mass, massFormat: (GameUtil.MetricMassFormat)options.MassUnits);
+                // U60 feeds floatFormat to float.TryFormat. Leaving it out bakes the old
+                // composite default "{0:0.#}", which now prints values like "{1:2.5}".
+                amount = GameUtil.GetFormattedMass(summary.Mass, massFormat: (GameUtil.MetricMassFormat)options.MassUnits, floatFormat: "0.#");
             }
             else if (summary.Units > 0f)
             {
